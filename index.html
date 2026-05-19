@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corazón de la Sierra · Cabañas & Casa de Té · Tandil</title>
+<meta name="description" content="Complejo de cabañas con piscina mineralizada única en Tandil, Casa de Té y el Mirador del Corazón. 20 años de experiencia. Reservá hoy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#1B3A1B;--gm:#2E5B2E;--gl:#4A8A4A;--gp:#E8F0E8;
+  --gold:#C8963E;--goldl:#E5B560;
+  --cream:#FAF7F2;--creamd:#F0EAE0;
+  --td:#1E1E1E;--tm:#444;--tl:#777;--white:#FFF;
+  --sh:0 4px 20px rgba(0,0,0,.08);--shh:0 8px 40px rgba(0,0,0,.15);
+  --r:12px;--rl:20px;--tr:.3s ease;
+  --fs:'Cormorant Garamond',Georgia,serif;--fn:'Montserrat',sans-serif;
+  --mw:1200px
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fn);color:var(--td);background:var(--cream);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fs);font-weight:600;line-height:1.2}
+.slabel{font-family:var(--fn);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.75rem}
+.stitle{font-size:clamp(2rem,4vw,3rem);color:var(--gd);margin-bottom:1.25rem}
+.ssub{font-size:1rem;color:var(--tm);max-width:600px;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:50px;font-family:var(--fn);font-size:.85rem;font-weight:600;letter-spacing:.05em;text-decoration:none;cursor:pointer;border:none;transition:all var(--tr)}
+.btn-primary{background:var(--gold);color:var(--white)}
+.btn-primary:hover{background:var(--goldl);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,150,62,.4)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.7)}
+.btn-outline:hover{background:rgba(255,255,255,.15);border-color:var(--white)}
+.btn-dark{background:var(--gd);color:var(--white)}
+.btn-dark:hover{background:var(--gm);transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,58,27,.4)}
+.container{max-width:var(--mw);margin:0 auto;padding:0 1.5rem}
+section{padding:6rem 0}
+
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none;color:#fff;font-size:1.8rem;transition:all var(--tr);animation:pulse 2s infinite}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}50%{box-shadow:0 4px 40px rgba(37,211,102,.8)}}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 0;transition:all .4s ease}
+.navbar.scrolled{background:var(--gd);padding:1rem 0;box-shadow:0 4px 30px rgba(0,0,0,.2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{text-decoration:none;color:var(--white)}
+.nav-logo-main{font-family:var(--fs);font-size:1.5rem;font-weight:700;display:block;line-height:1.1}
+.nav-logo-sub{font-family:var(--fn);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color var(--tr)}
+.nav-links a:hover{color:var(--goldl)}
+.nav-cta{background:var(--gold)!important;color:var(--white)!important;padding:.6rem 1.5rem!important;border-radius:50px!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}
+.hamburger span{display:block;width:25px;height:2px;background:var(--white);transition:all var(--tr)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,45,20,.45) 0%,rgba(20,45,20,.2) 50%,rgba(20,45,20,.7) 100%),url('https://www.corazondelasierra.com.ar/files/banners/Diseosinttulo9_202505111658_resized_1867x560.jpg') center/cover no-repeat}
+.hero-content{position:relative;z-index:2;color:var(--white);max-width:750px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:var(--white);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.25rem;border-radius:50px;margin-bottom:2rem}
+.hero-badge i{color:var(--goldl)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero h1 em{color:var(--goldl);font-style:italic}
+.hero-sub{font-size:1.1rem;font-weight:300;opacity:.9;margin-bottom:2.5rem;max-width:550px;line-height:1.8}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.7);text-align:center;animation:bounce 2s infinite}
+.hero-scroll i{font-size:1.5rem;display:block}
+.hero-scroll span{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;display:block;margin-top:.3rem}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+/* TRUST BAR */
+.trust-bar{background:var(--gd);padding:2.5rem 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.trust-item{color:var(--white);padding:1rem;border-right:1px solid rgba(255,255,255,.1)}
+.trust-item:last-child{border-right:none}
+.trust-number{font-family:var(--fs);font-size:2.8rem;font-weight:700;color:var(--goldl);display:block;line-height:1}
+.trust-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:.4rem}
+
+/* ABOUT */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-image-wrap{position:relative}
+.about-image{width:100%;height:520px;object-fit:cover;border-radius:var(--rl);box-shadow:var(--shh)}
+.about-badge-float{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--gold);color:var(--white);padding:1.5rem;border-radius:var(--r);text-align:center;box-shadow:0 8px 30px rgba(200,150,62,.4)}
+.about-badge-float .num{font-family:var(--fs);font-size:2.5rem;font-weight:700;display:block;line-height:1}
+.about-badge-float .txt{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.about-content{padding-left:1rem}
+.about-content p{color:var(--tm);margin-bottom:1.25rem;font-size:.95rem}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:2rem 0}
+.about-feature{display:flex;align-items:center;gap:.75rem;font-size:.85rem;font-weight:500;color:var(--tm)}
+.about-feature i{color:var(--gold);width:16px}
+
+/* CABANAS */
+.cabanas{background:var(--creamd)}
+.cabanas-header{text-align:center;margin-bottom:3.5rem}
+.cabanas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.cabana-card{background:var(--white);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh);transition:all var(--tr);position:relative}
+.cabana-card:hover{transform:translateY(-8px);box-shadow:var(--shh)}
+.cabana-card.featured::before{content:'Más Popular';position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--white);font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:.35rem .85rem;border-radius:50px;z-index:2}
+.cabana-img{width:100%;height:240px;object-fit:cover}
+.cabana-body{padding:1.75rem}
+.cabana-cap{display:flex;align-items:center;gap:.4rem;color:var(--gold);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}
+.cabana-name{font-family:var(--fs);font-size:1.5rem;font-weight:600;color:var(--gd);margin-bottom:1rem}
+.cabana-desc{font-size:.875rem;color:var(--tm);margin-bottom:1.25rem;line-height:1.7}
+.cabana-features{list-style:none;margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cabana-features li{font-size:.8rem;color:var(--tm);display:flex;align-items:center;gap:.4rem}
+.cabana-features li i{color:var(--gl);font-size:.75rem}
+.cabana-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem;border-top:1px solid var(--creamd)}
+.cabana-price-note{font-size:.75rem;color:var(--tl)}
+
+/* CASA DE TE */
+.tea{background:var(--gd);color:var(--white);position:relative;overflow:hidden}
+.tea::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=1920&q=80') center/cover no-repeat;opacity:.1}
+.tea-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:2}
+.tea-img{width:100%;height:500px;object-fit:cover;border-radius:var(--rl);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.tea .stitle{color:var(--white)}
+.tea-hours{display:flex;gap:1.5rem;margin:2rem 0}
+.tea-hour{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:1.25rem 1.5rem;text-align:center}
+.tea-hour .time{font-family:var(--fs);font-size:1.5rem;font-weight:600;display:block;color:var(--goldl)}
+.tea-hour .period{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.tea-features{list-style:none;margin-bottom:2rem}
+.tea-features li{display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem;color:rgba(255,255,255,.85)}
+.tea-features li i{color:var(--goldl);width:16px}
+
+/* MIRADOR */
+.mirador{background:var(--cream)}
+.mirador-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.mirador-img-wrap{position:relative}
+.mirador-img{width:100%;height:520px;object-fit:cover;border-radius:var(--rl);box-shadow:var(--shh)}
+.mirador-tag{position:absolute;top:1.5rem;left:1.5rem;background:var(--gm);color:var(--white);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px}
+.mirador-stations{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.mstation{background:var(--gp);border-radius:var(--r);padding:1.25rem;display:flex;align-items:flex-start;gap:.75rem}
+.mstation-icon{width:36px;height:36px;background:var(--gm);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem}
+.mstation-text strong{display:block;font-size:.85rem;color:var(--gd);margin-bottom:.2rem}
+.mstation-text span{font-size:.75rem;color:var(--tl)}
+.mirador-quote{background:var(--gp);border-left:4px solid var(--gl);padding:1.25rem 1.5rem;border-radius:0 var(--r) var(--r) 0;margin-top:1.5rem;font-style:italic;color:var(--tm);font-size:.9rem}
+
+/* PISCINA */
+.pool{background:var(--creamd)}
+.pool-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.pool-img{width:100%;height:480px;object-fit:cover;border-radius:var(--rl);box-shadow:var(--shh)}
+.pool-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--gp);color:var(--gd);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.25rem;border-radius:50px;margin-bottom:1.5rem;border:2px solid var(--gl)}
+.minerals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:2rem 0}
+.mineral{background:var(--white);border:1px solid var(--creamd);border-radius:var(--r);padding:.75rem;text-align:center}
+.mineral .mname{font-size:.8rem;font-weight:600;color:var(--gd);display:block}
+.mineral .mbenefit{font-size:.7rem;color:var(--tl);margin-top:.2rem}
+
+/* SERVICIOS */
+.services{background:var(--white)}
+.services-header{text-align:center;margin-bottom:3rem}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.sitem{text-align:center;padding:2rem 1rem;border-radius:var(--r);background:var(--cream);transition:all var(--tr)}
+.sitem:hover{background:var(--gp);transform:translateY(-4px)}
+.sicon{width:56px;height:56px;background:var(--gp);color:var(--gm);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin:0 auto 1rem;transition:all var(--tr)}
+.sitem:hover .sicon{background:var(--gm);color:var(--white)}
+.sname{font-size:.825rem;font-weight:600;color:var(--td);margin-bottom:.35rem}
+.sdesc{font-size:.75rem;color:var(--tl)}
+
+/* TESTIMONIOS */
+.testimonials{background:var(--gd);color:var(--white)}
+.testimonials .stitle{color:var(--white)}
+.testimonials-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem}
+.rating-summary{text-align:right}
+.rating-big{font-family:var(--fs);font-size:4rem;font-weight:700;color:var(--goldl);line-height:1}
+.rating-stars{color:var(--goldl);font-size:1.1rem;margin:.25rem 0}
+.rating-count{font-size:.75rem;opacity:.7}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.review-card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:var(--rl);padding:2rem;transition:all var(--tr)}
+.review-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.review-stars{color:var(--goldl);font-size:.9rem;margin-bottom:1rem}
+.review-text{font-size:.875rem;color:rgba(255,255,255,.85);line-height:1.8;font-style:italic;margin-bottom:1.5rem}
+.review-author{display:flex;align-items:center;gap:.75rem}
+.review-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.review-name{font-size:.85rem;font-weight:600;color:var(--white)}
+.review-location{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.1rem}
+.trip-badge{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:3rem auto 0;background:rgba(255,255,255,.08);border-radius:var(--r);padding:1rem 2rem;width:fit-content}
+.trip-badge i{color:#34E0A1;font-size:1.5rem}
+.trip-text{font-size:.8rem;color:rgba(255,255,255,.8)}
+
+/* GALLERY */
+.gallery{background:var(--creamd)}
+.gallery-header{text-align:center;margin-bottom:3rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:250px 250px;gap:.75rem}
+.gitem{overflow:hidden;position:relative;cursor:pointer}
+.gitem:first-child{grid-column:1/3;grid-row:1/3}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gitem:hover img{transform:scale(1.06)}
+.goverlay{position:absolute;inset:0;background:rgba(27,58,27,0);transition:background var(--tr);display:flex;align-items:center;justify-content:center}
+.gitem:hover .goverlay{background:rgba(27,58,27,.4)}
+.goverlay i{color:var(--white);font-size:2rem;opacity:0;transition:opacity var(--tr)}
+.gitem:hover .goverlay i{opacity:1}
+
+/* BOOKING */
+.booking{background:var(--cream)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.bcontact-items{margin:2rem 0;display:flex;flex-direction:column;gap:1rem}
+.bcontact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--white);border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;color:var(--td);transition:all var(--tr)}
+.bcontact-item:hover{transform:translateX(4px);box-shadow:var(--shh)}
+.bcontact-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.bci-green{background:var(--gp);color:var(--gm)}
+.bci-gold{background:#FFF8ED;color:var(--gold)}
+.bci-wa{background:#EAFAF1;color:#25D366}
+.bcontact-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--tl);margin-bottom:.2rem}
+.bcontact-value{font-size:.9rem;font-weight:600;color:var(--td)}
+.checkin-info{display:flex;gap:1rem;margin-top:1.5rem}
+.checkin-block{flex:1;background:var(--gp);border-radius:var(--r);padding:1rem;text-align:center}
+.checkin-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gd);margin-bottom:.4rem}
+.checkin-time{font-family:var(--fs);font-size:1.5rem;font-weight:600;color:var(--gd)}
+.booking-form{background:var(--white);border-radius:var(--rl);padding:2.5rem;box-shadow:var(--shh)}
+.booking-form h3{font-family:var(--fs);font-size:1.75rem;color:var(--gd);margin-bottom:.5rem}
+.booking-form>p{font-size:.85rem;color:var(--tl);margin-bottom:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin-bottom:.5rem}
+.form-input,.form-select,.form-textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--creamd);border-radius:var(--r);font-family:var(--fn);font-size:.875rem;color:var(--td);background:var(--cream);transition:border-color var(--tr);appearance:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--gl);background:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;padding:1rem;font-size:.9rem}
+
+/* LOCATION */
+.location{background:var(--creamd);padding-top:0}
+.location-grid{display:grid;grid-template-columns:1fr 2fr;border-radius:var(--rl);overflow:hidden;box-shadow:var(--shh)}
+.location-info{background:var(--gd);color:var(--white);padding:3rem;display:flex;flex-direction:column;justify-content:center}
+.location-info h3{font-family:var(--fs);font-size:1.75rem;color:var(--white);margin-bottom:.5rem}
+.location-info>p{font-size:.875rem;color:rgba(255,255,255,.7);margin-bottom:2rem}
+.loc-details{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.loc-details li{display:flex;align-items:flex-start;gap:.75rem;font-size:.875rem;color:rgba(255,255,255,.85)}
+.loc-details i{color:var(--goldl);margin-top:.1rem;width:16px;flex-shrink:0}
+.map-embed{width:100%;height:400px;display:block;border:none}
+
+/* FOOTER */
+footer{background:var(--td);color:rgba(255,255,255,.7);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{font-size:.85rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:280px;margin-top:1rem}
+.footer-social{display:flex;gap:.75rem;margin-top:1.5rem}
+.footer-social a{width:38px;height:38px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);text-decoration:none;font-size:.9rem;transition:all var(--tr)}
+.footer-social a:hover{background:var(--gold)}
+.footer-col h4{font-family:var(--fn);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--white);margin-bottom:1.25rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;transition:color var(--tr)}
+.footer-links a:hover{color:var(--goldl)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:rgba(255,255,255,.3)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up:nth-child(2){transition-delay:.15s}
+.fade-up:nth-child(3){transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-grid,.tea-grid,.mirador-grid,.pool-grid,.booking-grid{grid-template-columns:1fr;gap:3rem}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:none}
+  .cabanas-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+  .gitem:first-child{grid-column:1/3;grid-row:auto}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .location-grid{grid-template-columns:1fr}
+  .about-badge-float{right:1rem}
+}
+@media(max-width:768px){
+  section{padding:4rem 0}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--gd);flex-direction:column;justify-content:center;align-items:center;gap:2rem;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.25rem}
+  .hamburger{display:flex;z-index:200}
+  .cabanas-grid,.reviews-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gitem:first-child{grid-column:1/3}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .testimonials-header{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .tea-hours{flex-direction:column}
+  .hero-actions,.form-row,.checkin-info{flex-direction:column}
+  .form-row{display:flex}
+  .minerals-grid{grid-template-columns:repeat(2,1fr)}
+  .mirador-stations{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/542494331646?text=Hola!%20Quiero%20consultar%20disponibilidad%20en%20Coraz%C3%B3n%20de%20la%20Sierra" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-main">Corazón de la Sierra</span>
+        <span class="nav-logo-sub">Cabañas & Casa de Té · Tandil</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#cabanas">Cabañas</a></li>
+        <li><a href="#casate">Casa de Té</a></li>
+        <li><a href="#mirador">Mirador</a></li>
+        <li><a href="#piscina">Piscina</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto" class="nav-cta">Reservar</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Tandil, Buenos Aires · Argentina</div>
+      <h1>Donde la sierra<br><em>abraza el alma</em></h1>
+      <p class="hero-sub">Cabañas de montaña, Casa de Té con sobria elegancia, piscina mineralizada única en Tandil y el Mirador del Corazón. A solo 20 cuadras del centro.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Reservar Cabaña</a>
+        <a href="#casate" class="btn btn-outline"><i class="fas fa-mug-hot"></i> Ver Casa de Té</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><i class="fas fa-chevron-down"></i><span>Explorar</span></div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item"><span class="trust-number" data-target="20">0</span><span class="trust-label">Años de experiencia</span></div>
+      <div class="trust-item"><span class="trust-number">4</span><span class="trust-label">Rocas · Categoría oficial</span></div>
+      <div class="trust-item"><span class="trust-number" data-target="14">0</span><span class="trust-label">Cabañas disponibles</span></div>
+      <div class="trust-item"><span class="trust-number">4.3★</span><span class="trust-label">Rating de huéspedes</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-up">
+        <img src="https://www.welcomeargentina.com/plantillas/webp/32846-00.webp" alt="Cabañas Corazón de la Sierra" class="about-image">
+        <div class="about-badge-float"><span class="num">+20</span><span class="txt">Años<br>en Tandil</span></div>
+      </div>
+      <div class="about-content fade-up">
+        <span class="slabel">Nuestra Historia</span>
+        <h2 class="stitle">Un rincón de paz en el corazón de las sierras</h2>
+        <p>Corazón de la Sierra nació hace más de 20 años con una visión clara: crear un espacio donde la naturaleza de las sierras pampeanas se convierta en el marco perfecto para el descanso verdadero.</p>
+        <p>Ubicado en López de Osornio 1264, Tandil, el complejo ofrece una ubicación privilegiada: a solo 20 cuadras del centro y a 1000 metros del Lago del Fuerte, siguiendo una senda rodeada de sierras y vegetación.</p>
+        <p>Con 14 cabañas construidas con materiales nobles, una reconocida Casa de Té, la única piscina mineralizada climatizada de Tandil y el nuevo Mirador del Corazón, somos mucho más que un lugar para alojarse.</p>
+        <div class="about-features">
+          <div class="about-feature"><i class="fas fa-check-circle"></i> 20 cuadras del centro</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> 1000 m del Lago del Fuerte</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Certificado TripAdvisor</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Categoría 4 Rocas</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Mascotas bienvenidas</div>
+          <div class="about-feature"><i class="fas fa-check-circle"></i> Recepción 24 horas</div>
+        </div>
+        <a href="#contacto" class="btn btn-dark"><i class="fas fa-arrow-right"></i> Ver disponibilidad</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cabanas" id="cabanas">
+  <div class="container">
+    <div class="cabanas-header fade-up">
+      <span class="slabel">Alojamiento</span>
+      <h2 class="stitle">Nuestras Cabañas</h2>
+      <p class="ssub" style="margin:0 auto">14 cabañas con materiales nobles que armonizan con el paisaje. Todas incluyen desayuno, piscina y servicios de primera.</p>
+    </div>
+    <div class="cabanas-grid">
+      <div class="cabana-card fade-up">
+        <img src="https://www.welcomeargentina.com/plantillas/webp/32846-04.webp" alt="Cabaña 2-3 personas - dormitorio" class="cabana-img">
+        <div class="cabana-body">
+          <div class="cabana-cap"><i class="fas fa-user-friends"></i> Para 2 – 3 personas</div>
+          <h3 class="cabana-name">Cabaña Serrana</h3>
+          <p class="cabana-desc">Ideal para parejas o pequeñas familias. Diseñada con detalles cálidos que invitan al descanso, con vista a las sierras y todo para desconectarte.</p>
+          <ul class="cabana-features">
+            <li><i class="fas fa-check"></i> Aire acondicionado</li><li><i class="fas fa-check"></i> Calefacción</li>
+            <li><i class="fas fa-check"></i> TV Cable</li><li><i class="fas fa-check"></i> WiFi gratuito</li>
+            <li><i class="fas fa-check"></i> Mucama diaria</li><li><i class="fas fa-check"></i> Ropa de cama</li>
+          </ul>
+          <div class="cabana-footer"><span class="cabana-price-note">Desayuno incluido</span><a href="#contacto" class="btn btn-dark" style="padding:.6rem 1.25rem;font-size:.8rem">Consultar</a></div>
+        </div>
+      </div>
+      <div class="cabana-card featured fade-up">
+        <img src="https://www.welcomeargentina.com/plantillas/webp/32846-02.webp" alt="Cabaña 4 personas - living comedor" class="cabana-img">
+        <div class="cabana-body">
+          <div class="cabana-cap"><i class="fas fa-users"></i> Para 4 personas</div>
+          <h3 class="cabana-name">Cabaña del Bosque</h3>
+          <p class="cabana-desc">Perfecta para familias o grupos de amigos. Espacios amplios y bien equipados, con parrilla individual y acceso al parque natural del complejo.</p>
+          <ul class="cabana-features">
+            <li><i class="fas fa-check"></i> Aire acondicionado</li><li><i class="fas fa-check"></i> Calefacción</li>
+            <li><i class="fas fa-check"></i> TV Cable</li><li><i class="fas fa-check"></i> WiFi gratuito</li>
+            <li><i class="fas fa-check"></i> Parrilla individual</li><li><i class="fas fa-check"></i> Caja de seguridad</li>
+          </ul>
+          <div class="cabana-footer"><span class="cabana-price-note">Desayuno incluido</span><a href="#contacto" class="btn btn-primary" style="padding:.6rem 1.25rem;font-size:.8rem">Consultar</a></div>
+        </div>
+      </div>
+      <div class="cabana-card fade-up">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/fe/42/ed/cabanas-por-fuera-con.jpg" alt="Cabañas grandes - exterior" class="cabana-img">
+        <div class="cabana-body">
+          <div class="cabana-cap"><i class="fas fa-users"></i> Hasta 6 personas</div>
+          <h3 class="cabana-name">Cabaña Grande de la Sierra</h3>
+          <p class="cabana-desc">Ideal para grupos y familias numerosas. Amplia, cómoda y con todos los servicios. Admite mascotas de cualquier tamaño con cargo adicional.</p>
+          <ul class="cabana-features">
+            <li><i class="fas fa-check"></i> Aire acondicionado</li><li><i class="fas fa-check"></i> Calefacción</li>
+            <li><i class="fas fa-check"></i> Parrilla individual</li><li><i class="fas fa-check"></i> Caja de seguridad</li>
+            <li><i class="fas fa-check"></i> Mascotas permitidas</li><li><i class="fas fa-check"></i> Juegos de mesa</li>
+          </ul>
+          <div class="cabana-footer"><span class="cabana-price-note">Desayuno incluido</span><a href="#contacto" class="btn btn-dark" style="padding:.6rem 1.25rem;font-size:.8rem">Consultar</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tea" id="casate">
+  <div class="container">
+    <div class="tea-grid">
+      <div class="fade-up">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80" alt="Casa de Té interior" class="tea-img">
+      </div>
+      <div class="fade-up">
+        <span class="slabel">Gastronomía</span>
+        <h2 class="stitle">Casa de Té<br>con sobria elegancia</h2>
+        <p style="color:rgba(255,255,255,.75);margin-bottom:1rem;font-size:.95rem;line-height:1.8">Nuestra Casa de Té está ambientada con un buen gusto que se aprecia en cada rincón. Abierta al público general, con vistas a las sierras de Tandil.</p>
+        <div class="tea-hours">
+          <div class="tea-hour"><span class="time">8:00 – 12:00</span><span class="period">Desayunos</span></div>
+          <div class="tea-hour"><span class="time">16:30 – 20:00</span><span class="period">Meriendas & Tés</span></div>
+        </div>
+        <ul class="tea-features">
+          <li><i class="fas fa-check-circle"></i> Desayunos artesanales completos</li>
+          <li><i class="fas fa-check-circle"></i> Meriendas y tés especiales</li>
+          <li><i class="fas fa-check-circle"></i> Opciones para celíacos</li>
+          <li><i class="fas fa-check-circle"></i> Vista a las sierras</li>
+          <li><i class="fas fa-check-circle"></i> Abierta al público general</li>
+          <li><i class="fas fa-check-circle"></i> Estacionamiento disponible</li>
+        </ul>
+        <a href="https://wa.me/542494331646?text=Hola!%20Me%20interesa%20reservar%20en%20la%20Casa%20de%20T%C3%A9" class="btn btn-primary" target="_blank">
+          <i class="fab fa-whatsapp"></i> Reservar Mesa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mirador" id="mirador">
+  <div class="container">
+    <div class="mirador-grid">
+      <div class="mirador-img-wrap fade-up">
+        <span class="mirador-tag">✨ Nuevo · 20° Aniversario</span>
+        <img src="https://www.lavozdetandil.com.ar/contenido/noticias/original/2024/12/28/1735386134.webp" alt="Mirador del Corazón - sendero" class="mirador-img">
+      </div>
+      <div class="fade-up">
+        <span class="slabel">Experiencia única</span>
+        <h2 class="stitle">Mirador del Corazón</h2>
+        <p style="color:var(--tm);margin-bottom:1.25rem;font-size:.95rem;line-height:1.8">Inaugurado en nuestro 20° aniversario junto al Municipio de Tandil, el Mirador es un sendero semicircular diseñado para contemplar el paisaje y conectar con el bienestar emocional.</p>
+        <p style="color:var(--tm);margin-bottom:1.5rem;font-size:.95rem;line-height:1.8">Cada estación del sendero cuenta con frases motivacionales y códigos QR con contenido de bienestar. Una experiencia que <em>"trasciende lo ordinario"</em>.</p>
+        <div class="mirador-stations">
+          <div class="mstation"><div class="mstation-icon"><i class="fas fa-tree"></i></div><div class="mstation-text"><strong>Sendero Natural</strong><span>Escalera de piedra y camino de grava entre la vegetación serrana</span></div></div>
+          <div class="mstation"><div class="mstation-icon"><i class="fas fa-qrcode"></i></div><div class="mstation-text"><strong>Estaciones de Bienestar</strong><span>QR con contenido de bienestar emocional en cada parada</span></div></div>
+          <div class="mstation"><div class="mstation-icon"><i class="fas fa-mountain"></i></div><div class="mstation-text"><strong>Vista Panorámica</strong><span>Bancos de descanso con paisaje serrano inigualable</span></div></div>
+          <div class="mstation"><div class="mstation-icon"><i class="fas fa-heart"></i></div><div class="mstation-text"><strong>Frases Inspiradoras</strong><span>"Alegría en mi corazón" · "Lo que vale necesita cuidado"</span></div></div>
+        </div>
+        <blockquote class="mirador-quote">"Integrar la naturaleza con el bienestar emocional, ofreciendo a los visitantes una experiencia que trasciende lo ordinario." — Fernanda Díaz, creadora del proyecto</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pool" id="piscina">
+  <div class="container">
+    <div class="pool-grid">
+      <div class="fade-up">
+        <div class="pool-badge"><i class="fas fa-star"></i> Única en Tandil</div>
+        <span class="slabel">Bienestar acuático</span>
+        <h2 class="stitle">Piscina Mineralizada Climatizada</h2>
+        <p style="color:var(--tm);margin-bottom:1.25rem;font-size:.95rem;line-height:1.8">Nuestra piscina cubierta mineralizada climatizada es <strong>única en toda Tandil</strong>. Cada semana agregamos una combinación especial de minerales y sales que la convierten en un verdadero espacio de relax terapéutico.</p>
+        <p style="color:var(--tm);margin-bottom:2rem;font-size:.95rem;line-height:1.8">También contamos con piscina natural al aire libre con solarium para la temporada de verano.</p>
+        <div class="minerals-grid">
+          <div class="mineral"><span class="mname">Magnesio</span><span class="mbenefit">Relax muscular</span></div>
+          <div class="mineral"><span class="mname">Calcio</span><span class="mbenefit">Fortaleza ósea</span></div>
+          <div class="mineral"><span class="mname">Sodio</span><span class="mbenefit">Balance celular</span></div>
+          <div class="mineral"><span class="mname">Potasio</span><span class="mbenefit">Circulación</span></div>
+          <div class="mineral"><span class="mname">Mica Negra</span><span class="mbenefit">Purificación</span></div>
+          <div class="mineral"><span class="mname">Mica Blanca</span><span class="mbenefit">Regeneración</span></div>
+        </div>
+        <a href="#contacto" class="btn btn-dark"><i class="fas fa-arrow-right"></i> Reservar estadía</a>
+      </div>
+      <div class="fade-up">
+        <img src="https://www.corazondelasierra.com.ar/files/services/pile_climatizada_2_201510081412_resized_800x547.jpg" alt="Piscina mineralizada climatizada - Corazón de la Sierra" class="pool-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services-header fade-up">
+      <span class="slabel">Todo incluido</span>
+      <h2 class="stitle">Servicios & Comodidades</h2>
+      <p class="ssub" style="margin:0 auto">Todo lo que necesitás para una estadía perfecta, incluido en tu reserva.</p>
+    </div>
+    <div class="services-grid">
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-concierge-bell"></i></div><div class="sname">Recepción 24hs</div><div class="sdesc">Atención personalizada a toda hora</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-coffee"></i></div><div class="sname">Desayuno Incluido</div><div class="sdesc">En cabaña o en la Casa de Té</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-swimming-pool"></i></div><div class="sname">Piscina Cubierta</div><div class="sdesc">Mineralizada y climatizada</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-wifi"></i></div><div class="sname">WiFi Gratuito</div><div class="sdesc">Conectividad en todo el complejo</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-broom"></i></div><div class="sname">Mucama Diaria</div><div class="sdesc">Limpieza todos los días</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-tv"></i></div><div class="sname">TV Cable</div><div class="sdesc">Entretenimiento completo</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-fire"></i></div><div class="sname">Parrilla Individual</div><div class="sdesc">Para un asado perfecto</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-spa"></i></div><div class="sname">Masajes & Reiki</div><div class="sdesc">Servicio adicional disponible</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-sun"></i></div><div class="sname">Piscina al Aire Libre</div><div class="sdesc">Con solarium en verano</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-gamepad"></i></div><div class="sname">Juegos de Mesa</div><div class="sdesc">Metegol y juegos familiares</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-paw"></i></div><div class="sname">Mascotas</div><div class="sdesc">Bienvenidas en cabañas grandes</div></div>
+      <div class="sitem fade-up"><div class="sicon"><i class="fas fa-parking"></i></div><div class="sname">Estacionamiento</div><div class="sdesc">Gratuito para huéspedes</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <div>
+        <span class="slabel">Lo que dicen nuestros huéspedes</span>
+        <h2 class="stitle">Opiniones reales</h2>
+      </div>
+      <div class="rating-summary">
+        <span class="rating-big">4.3</span>
+        <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <div class="rating-count">Puntuación promedio de huéspedes</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"La cabaña era hermosa, muy limpia y con una vista increíble a las sierras. El desayuno en la Casa de Té fue lo mejor del viaje. ¡La piscina mineralizada es una experiencia única! Sin dudas volvemos."</p>
+        <div class="review-author"><img src="https://i.pravatar.cc/80?img=1" alt="Martina G." class="review-avatar"><div><div class="review-name">Martina G.</div><div class="review-location">Buenos Aires · Viajó en pareja</div></div></div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">"El Mirador del Corazón fue una sorpresa increíble. Caminamos el sendero en silencio y fue muy especial para desconectarse. La atención del personal es excelente, siempre atentos sin ser invasivos."</p>
+        <div class="review-author"><img src="https://i.pravatar.cc/80?img=5" alt="Carlos y Laura" class="review-avatar"><div><div class="review-name">Carlos y Laura</div><div class="review-location">Mar del Plata · Fin de semana</div></div></div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p class="review-text">"Fuimos con los chicos y fue perfecto. La cabaña grande tiene espacio de sobra, la parrilla excelente y la ubicación ideal: cerca del centro pero con toda la tranquilidad de las sierras."</p>
+        <div class="review-author"><img src="https://i.pravatar.cc/80?img=10" alt="Familia Rodríguez" class="review-avatar"><div><div class="review-name">Familia Rodríguez</div><div class="review-location">Córdoba · Vacaciones de invierno</div></div></div>
+      </div>
+    </div>
+    <div class="trip-badge fade-up">
+      <i class="fas fa-award"></i>
+      <div class="trip-text"><strong style="color:#fff;display:block;font-size:.85rem">Certificate of Excellence</strong>TripAdvisor · Reconocimiento a la excelencia turística</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="gallery-header fade-up">
+      <span class="slabel">Galería</span>
+      <h2 class="stitle">Un lugar para ver... y sentir</h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gitem"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/fe/42/ed/cabanas-por-fuera-con.jpg?w=900" alt="Cabañas exterior - Corazón de la Sierra"><div class="goverlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gitem"><img src="https://www.welcomeargentina.com/plantillas/webp/32846-01.webp" alt="Jardín y complejo"><div class="goverlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gitem"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/99/69/06/pileta-climatizada.jpg" alt="Piscina mineralizada climatizada"><div class="goverlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gitem"><img src="https://www.welcomeargentina.com/plantillas/webp/32846-03.webp" alt="Casa de Té y recepción"><div class="goverlay"><i class="fas fa-expand"></i></div></div>
+    <div class="gitem"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/78/55/94/vista-a-la-piscina-cubierta.jpg" alt="Vista a la piscina cubierta"><div class="goverlay"><i class="fas fa-expand"></i></div></div>
+  </div>
+</section>
+
+<section class="booking" id="contacto">
+  <div class="container">
+    <div class="booking-grid">
+      <div class="fade-up">
+        <span class="slabel">Reservas</span>
+        <h2 class="stitle">¿Cuándo viene a Tandil?</h2>
+        <p style="color:var(--tm);font-size:.95rem;line-height:1.8">Consultá disponibilidad y precios directamente con nosotros. Respondemos rápido por WhatsApp o email.</p>
+        <div class="bcontact-items">
+          <a href="https://wa.me/542494331646?text=Hola!%20Quiero%20consultar%20disponibilidad" class="bcontact-item" target="_blank">
+            <div class="bcontact-icon bci-wa"><i class="fab fa-whatsapp"></i></div>
+            <div><div class="bcontact-label">WhatsApp (más rápido)</div><div class="bcontact-value">+54 2494 331 646</div></div>
+          </a>
+          <a href="tel:+542494331646" class="bcontact-item">
+            <div class="bcontact-icon bci-green"><i class="fas fa-phone"></i></div>
+            <div><div class="bcontact-label">Teléfono</div><div class="bcontact-value">(0249) 4 331646</div></div>
+          </a>
+          <a href="mailto:info@corazondelasierra.com.ar" class="bcontact-item">
+            <div class="bcontact-icon bci-gold"><i class="fas fa-envelope"></i></div>
+            <div><div class="bcontact-label">Email</div><div class="bcontact-value">info@corazondelasierra.com.ar</div></div>
+          </a>
+          <a href="https://maps.google.com/?q=Lopez+de+Osornio+1264+Tandil" class="bcontact-item" target="_blank">
+            <div class="bcontact-icon bci-green"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="bcontact-label">Dirección</div><div class="bcontact-value">López de Osornio 1264, Tandil</div></div>
+          </a>
+        </div>
+        <div class="checkin-info">
+          <div class="checkin-block"><div class="checkin-label">Check-in</div><div class="checkin-time">14:00 hs</div></div>
+          <div class="checkin-block"><div class="checkin-label">Check-out</div><div class="checkin-time">10:00 hs</div></div>
+        </div>
+      </div>
+      <div class="booking-form fade-up">
+        <h3>Consultar disponibilidad</h3>
+        <p>Completá el formulario y te respondemos a la brevedad.</p>
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Nombre completo</label><input type="text" class="form-input" placeholder="Tu nombre" required></div>
+            <div class="form-group"><label class="form-label">Teléfono / WhatsApp</label><input type="tel" class="form-input" placeholder="+54 9 ..." required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="tu@email.com" required></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Fecha de llegada</label><input type="date" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">Fecha de salida</label><input type="date" class="form-input" required></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo de cabaña</label>
+            <select class="form-select">
+              <option value="">Seleccioná una opción</option>
+              <option value="Cabaña Serrana (2-3 personas)">Cabaña Serrana (2-3 personas)</option>
+              <option value="Cabaña del Bosque (4 personas)">Cabaña del Bosque (4 personas)</option>
+              <option value="Cabaña Grande de la Sierra (hasta 6 personas)">Cabaña Grande de la Sierra (hasta 6)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Mensaje adicional</label><textarea class="form-textarea" placeholder="Cantidad de personas, ocasión especial, mascotas..."></textarea></div>
+          <button type="submit" class="btn btn-primary form-submit"><i class="fas fa-paper-plane"></i> Enviar Consulta</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="ubicacion">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info">
+        <h3>Cómo llegarnos</h3>
+        <p>Fácil de llegar, difícil de olvidar.</p>
+        <ul class="loc-details">
+          <li><i class="fas fa-map-marker-alt"></i><span>López de Osornio 1264 (esq. Martín Fierro), Tandil, Bs. As.</span></li>
+          <li><i class="fas fa-city"></i><span>A solo 20 cuadras del centro de Tandil</span></li>
+          <li><i class="fas fa-water"></i><span>1000 metros del Lago del Fuerte</span></li>
+          <li><i class="fas fa-car"></i><span>Frente al Club Uncas · Estacionamiento gratuito</span></li>
+          <li><i class="fas fa-satellite-dish"></i><span>GPS: S 37° 20' 21" / W 59° 7' 1"</span></li>
+        </ul>
+      </div>
+      <iframe class="map-embed" src="https://maps.google.com/maps?q=Lopez+de+Osornio+1264+Tandil+Buenos+Aires+Argentina&z=15&output=embed" loading="lazy" allowfullscreen title="Ubicación"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><span class="nav-logo-main">Corazón de la Sierra</span><span class="nav-logo-sub" style="opacity:.4">Cabañas & Casa de Té · Tandil</span></a>
+        <p>Un lugar donde la naturaleza serrana de Tandil se convierte en el marco perfecto para el descanso, la conexión y el bienestar.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/Corazondelasierratandil/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/corazondelasierra_tandil/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@CorazóndelaSierraTandil" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/542494331646" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>El Complejo</h4>
+        <ul class="footer-links">
+          <li><a href="#sobre">Sobre nosotros</a></li>
+          <li><a href="#cabanas">Nuestras cabañas</a></li>
+          <li><a href="#piscina">Piscina mineralizada</a></li>
+          <li><a href="#servicios">Servicios incluidos</a></li>
+          <li><a href="#galeria">Galería de fotos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experiencias</h4>
+        <ul class="footer-links">
+          <li><a href="#casate">Casa de Té</a></li>
+          <li><a href="#mirador">Mirador del Corazón</a></li>
+          <li><a href="#servicios">Masajes & Reiki</a></li>
+          <li><a href="#ubicacion">Lago del Fuerte</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+542494331646">(0249) 4 331646</a></li>
+          <li><a href="mailto:info@corazondelasierra.com.ar">info@corazondelasierra.com.ar</a></li>
+          <li><a href="https://wa.me/542494331646" target="_blank">WhatsApp</a></li>
+          <li><a href="#ubicacion">López de Osornio 1264, Tandil</a></li>
+          <li><a href="https://www.corazondelasierra.com.ar" target="_blank">Sitio oficial</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Corazón de la Sierra. Todos los derechos reservados.</span>
+      <span>Tandil, Buenos Aires, Argentina</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 80));
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+document.querySelectorAll('[data-target]').forEach(el => {
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    const target = +el.dataset.target, step = target / 80;
+    let cur = 0;
+    const tick = () => { cur = Math.min(cur + step, target); el.textContent = Math.floor(cur) + '+'; if (cur < target) requestAnimationFrame(tick); };
+    tick(); io.unobserve(el);
+  }, { threshold: .5 });
+  io.observe(el);
+});
+
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const f = this;
+  const name = f.querySelector('input[type=text]').value;
+  const phone = f.querySelector('input[type=tel]').value;
+  const email = f.querySelector('input[type=email]').value;
+  const dates = f.querySelectorAll('input[type=date]');
+  const cabin = f.querySelector('select').value;
+  const msg = f.querySelector('textarea').value;
+  const text = encodeURIComponent(
+    `Hola! Quiero consultar disponibilidad en Corazón de la Sierra.\n` +
+    `👤 Nombre: ${name}\n📞 Tel: ${phone}\n📧 Email: ${email}\n` +
+    (dates[0].value ? `📅 Llegada: ${dates[0].value}\n` : '') +
+    (dates[1].value ? `📅 Salida: ${dates[1].value}\n` : '') +
+    (cabin ? `🏡 Cabaña: ${cabin}\n` : '') +
+    (msg ? `💬 ${msg}` : '')
+  );
+  window.open(`https://wa.me/542494331646?text=${text}`, '_blank');
+  const btn = f.querySelector('.form-submit');
+  btn.innerHTML = '<i class="fas fa-check"></i> Enviado — Abriendo WhatsApp...';
+  btn.style.background = '#2D5B2D';
+  setTimeout(() => { btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Consulta'; btn.style.background = ''; }, 3500);
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
